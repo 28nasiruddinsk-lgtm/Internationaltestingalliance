@@ -22,31 +22,6 @@ export const ceoMessage: Leader = {
 
 export const leaders: Leader[] = [
   {
-    name: 'Abbas Ajabshah',
-    role: 'Managing Director',
-    photo: 'board-abbas.jpg',
-    quote: 'We are committed to delivering fair, secure, and internationally recognized examination services that uphold the highest standards of integrity, quality, and excellence.',
-    message: [
-      'With over a decade of experience across the education sector and the assessment and examination industry, I have witnessed the profound impact that credible assessments have on shaping academic achievement, professional success, and institutional excellence. My academic journey at Colorado State University, USA, further strengthened this perspective by exposing me to globally recognized education systems founded on academic integrity, innovation, transparency, and rigorous quality assurance.',
-      'That experience inspired a clear vision to bring these international best practices to Pakistan and contribute to building an assessment ecosystem that is trusted, transparent, and globally aligned. I firmly believe that Pakistani students possess exceptional talent and potential. By providing assessments that accurately measure knowledge, skills, and competencies against international standards, we can empower them to compete confidently in higher education and professional opportunities around the world.',
-      'At ITA, our mission is to deliver innovative, technology-driven assessment and certification solutions that inspire confidence among educational institutions, employers, and learners alike. Through continuous improvement, uncompromising quality, and adherence to global best practices, we strive to set new benchmarks for excellence in assessment and certification.',
-      'We are honoured by the trust our partners place in us and remain committed to advancing a culture of merit, integrity, and lifelong learning. Together, we are creating pathways that enable Pakistani students and professionals to realize their full potential and contribute meaningfully to the nation’s future.',
-    ],
-  },
-  {
-    name: 'Ali Hakim',
-    role: 'Chief Executive Officer',
-    photo: 'board-ali.jpg',
-    quote: 'Trust is not simply a standard we uphold. It is the foundation upon which we lead.',
-    message: [
-      'In an increasingly interconnected world, the credibility of assessment rests upon one indispensable principle: trust.',
-      'At International Testing Services (ITS) – Middle East, we translate that principle into action through uncompromising standards of integrity, security, governance, and operational excellence. Our ambition extends beyond examination delivery; it is to build a trusted, progressive, and internationally aligned assessment ecosystem.',
-      'My leadership philosophy has been shaped by extensive experience across retail operations, customer experience, training, and people development: environments where precision, consistency, agility, and service excellence are fundamental. I bring these disciplines to ITS with a clear purpose: to strengthen operational performance, cultivate high-performing teams, elevate the candidate and partner experience, and embed a culture where excellence is engineered into every interaction and every outcome.',
-      'As assessment continues to evolve globally, our focus is firmly on the future, combining technology, disciplined execution, institutional collaboration, and customer-centric thinking to create an organisation that is agile, scalable, and globally relevant.',
-      'We are not simply delivering examinations. We are building confidence in the institutions, experiences, and outcomes they represent.',
-    ],
-  },
-  {
     name: 'Shahan Sohail',
     role: 'Country Head – Partnerships, Growth & Operations',
     photo: 'board-shahan.jpg',
