@@ -2,6 +2,7 @@
 // Website form handler: emails each enquiry to the ITA inbox through SMTP.
 // SMTP details live in mail-config.php next to this file on the server (never in the repo);
 // see mail-config.example.php in the project root. GET ?ping=1 checks PHP and the config are in place.
+// When 'sheet_url' is set, each submission is also added as a row to the client's Google Sheet (Apps Script web app).
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -16,7 +17,7 @@ $configFile = __DIR__ . '/mail-config.php';
 $cfg = is_file($configFile) ? require $configFile : null;
 
 if (($_GET['ping'] ?? '') === '1') {
-  reply(200, ['ok' => true, 'php' => PHP_VERSION, 'config' => is_array($cfg), 'tls' => extension_loaded('openssl')]);
+  reply(200, ['ok' => true, 'php' => PHP_VERSION, 'config' => is_array($cfg), 'tls' => extension_loaded('openssl'), 'sheet' => is_array($cfg) && !empty($cfg['sheet_url'])]);
 }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') reply(405, ['ok' => false, 'error' => 'POST only']);
 if (!is_array($cfg)) reply(500, ['ok' => false, 'error' => 'Mail is not configured']);
@@ -40,11 +41,13 @@ if (!in_array($subject, $subjects, true)) reply(400, ['ok' => false, 'error' => 
 $fields = json_decode((string) ($_POST['fields'] ?? '[]'), true);
 if (!is_array($fields) || !$fields || count($fields) > 20) reply(400, ['ok' => false, 'error' => 'Missing details']);
 $lines = [];
+$pairs = [];
 foreach ($fields as $f) {
   if (!is_array($f) || count($f) !== 2) reply(400, ['ok' => false, 'error' => 'Bad details']);
   $label = mb_substr(trim((string) $f[0]), 0, 80);
   $value = mb_substr(trim((string) $f[1]), 0, 5000);
   $lines[] = $label . ': ' . $value;
+  $pairs[] = [$label, $value];
 }
 
 $replyTo = trim((string) ($_POST['email'] ?? ''));
@@ -68,13 +71,44 @@ if ($subject === 'Venue staff application' && !$attachment) reply(400, ['ok' => 
 $body = "New $subject from the website\r\n\r\n" . implode("\r\n", $lines)
   . "\r\n\r\nSent " . gmdate('j M Y, H:i') . " UTC from " . ($_SERVER['HTTP_REFERER'] ?? 'the website');
 
+$mailed = true;
 try {
   smtp_send($cfg, $subject, $body, $replyTo, $attachment);
 } catch (Throwable $e) {
   error_log('ITA form: ' . $e->getMessage());
-  reply(502, ['ok' => false, 'error' => 'The message could not be sent']);
+  $mailed = false;
 }
+$saved = sheet_save($cfg, $subject, $pairs, $replyTo, $attachment);
+// the visitor sees success when either the email or the sheet row got through
+if (!$mailed && !$saved) reply(502, ['ok' => false, 'error' => 'The message could not be sent']);
 reply(200, ['ok' => true]);
+
+// ---- Google Sheet (Apps Script web app); never blocks the email ----
+
+function sheet_save(array $cfg, string $subject, array $pairs, string $replyTo, ?array $attachment): bool {
+  if (empty($cfg['sheet_url'])) return false;
+  $payload = ['secret' => (string) ($cfg['sheet_secret'] ?? ''), 'form' => $subject, 'fields' => $pairs, 'email' => $replyTo];
+  if ($attachment) $payload['cv'] = ['name' => $attachment['name'], 'type' => $attachment['type'], 'data' => base64_encode($attachment['data'])];
+  $json = json_encode($payload);
+  try {
+    if (function_exists('curl_init')) {
+      $ch = curl_init($cfg['sheet_url']);
+      curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $json, CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+        CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 5, CURLOPT_TIMEOUT => 25]);
+      $res = curl_exec($ch);
+      curl_close($ch);
+    } else {
+      $res = @file_get_contents($cfg['sheet_url'], false, stream_context_create(['http' => [
+        'method' => 'POST', 'header' => "Content-Type: application/json\r\n", 'content' => $json, 'timeout' => 25, 'follow_location' => 1, 'max_redirects' => 5]]));
+    }
+    $ok = is_string($res) && (json_decode($res, true)['ok'] ?? false) === true;
+    if (!$ok) error_log('ITA form: sheet did not confirm the row: ' . substr((string) $res, 0, 200));
+    return $ok;
+  } catch (Throwable $e) {
+    error_log('ITA form: sheet: ' . $e->getMessage());
+    return false;
+  }
+}
 
 // ---- minimal SMTP client (STARTTLS on 587 or SSL on 465, AUTH LOGIN) ----
 
