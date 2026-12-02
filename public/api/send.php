@@ -96,6 +96,7 @@ function sheet_save(array $cfg, string $subject, array $pairs, string $replyTo, 
       curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $json, CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
         CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 5, CURLOPT_TIMEOUT => 25]);
       $res = curl_exec($ch);
+      if ($res === false) error_log('ITA form: sheet curl: ' . curl_error($ch));
       curl_close($ch);
     } else {
       $res = @file_get_contents($cfg['sheet_url'], false, stream_context_create(['http' => [

@@ -9,6 +9,7 @@ type Props = {
   columns: [title: string, items: string[]][]; // one white card per column; an empty title hides the heading
   tint?: boolean;
   marks?: boolean; // tick the first column, cross the second ("Bring" / "Leave at home")
+  labels?: boolean; // items written "Label: text" show the label in bold
   image?: ImageKey; // photo beside the lists
   alt?: string;
   note?: string; // soft highlighted panel under the lists
@@ -18,7 +19,7 @@ const tick = <path d="M3 8.5l3.5 3.5L13 4.5" />;
 const cross = <path d="M4 4l8 8M12 4l-8 8" />;
 
 // Short bulleted lists in cards, for checklists and rules
-export default function Lists({ kicker, title, intro, columns, tint, marks, image, alt = '', note }: Props) {
+export default function Lists({ kicker, title, intro, columns, tint, marks, labels, image, alt = '', note }: Props) {
   const lists = (
     <div className={`mt-12 grid gap-5 ${columns.length > 1 ? 'md:grid-cols-2' : ''}`}>
       {columns.map(([head, items], c) => (
@@ -33,7 +34,7 @@ export default function Lists({ kicker, title, intro, columns, tint, marks, imag
                       <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">{c === 0 ? tick : cross}</svg>
                     </span>
                   ) : <span className="mt-[11px] h-[3px] w-4 flex-none bg-blue" />}
-                  {it}
+                  {labels && it.includes(': ') ? <span><strong className="font-semibold text-ink">{it.slice(0, it.indexOf(': ') + 1)}</strong>{it.slice(it.indexOf(': ') + 1)}</span> : it}
                 </li>
               ))}
             </ul>

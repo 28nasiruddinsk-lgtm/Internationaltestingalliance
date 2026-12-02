@@ -466,15 +466,16 @@ export const morePages: Record<string, SectionConfig[]> = {
     { type: 'day', props: { kicker: 'From arrival to final report', title: 'Our Candidate Journey', intro: 'Every step of an ITA sitting, from venue readiness to post-examination reporting.', items: journey, steps: true } },
     { type: 'lists', props: {
       kicker: 'In the room',
-      title: 'A few simple rules',
+      title: 'Examination Rules and Candidate Responsibilities',
       image: 'exam_sitting', alt: 'An invigilator walking an exam hall',
+      labels: true,
       columns: [['', [
-        'Your water stays on the floor beside your desk.',
-        'Bring your own stationery. Sharing isn’t allowed.',
-        'If your name is printed wrongly, tell the invigilator straight away.',
-        'Need the toilet? Raise your hand and an invigilator will go with you. No extra time is added.',
-        'You’ll get time reminders 10 minutes and 5 minutes before the end.',
-        'Copying, cheating or disturbing others is reported straight away.',
+        'Water Bottles: Keep water bottles on the floor beside your desk. They must not be placed on the examination desk.',
+        'Personal Stationery: Bring your own permitted stationery. Borrowing or sharing items with other candidates is not allowed.',
+        'Candidate Details: Verify that your name and personal details are correctly printed on your examination materials. Report any discrepancies to the invigilator immediately.',
+        'Toilet Breaks: Raise your hand and seek permission from an invigilator if you need to use the toilet. You must be accompanied by an invigilator. No additional examination time will be granted.',
+        'Time Reminders: Invigilators will announce when 10 minutes and 5 minutes remain before the examination ends.',
+        'Academic Integrity: Cheating, copying, collusion or any form of disruptive behaviour is strictly prohibited and will be reported to the appropriate examination authorities.',
       ]]],
     } },
     { type: 'lists', props: {
