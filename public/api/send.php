@@ -17,7 +17,7 @@ $configFile = __DIR__ . '/mail-config.php';
 $cfg = is_file($configFile) ? require $configFile : null;
 
 if (($_GET['ping'] ?? '') === '1') {
-  reply(200, ['ok' => true, 'php' => PHP_VERSION, 'config' => is_array($cfg), 'tls' => extension_loaded('openssl'), 'sheet' => is_array($cfg) && !empty($cfg['sheet_url'])]);
+  reply(200, ['ok' => true, 'php' => PHP_VERSION, 'config' => is_array($cfg), 'tls' => extension_loaded('openssl'), 'sheets' => is_array($cfg) ? count(array_filter((array) ($cfg['sheet_url'] ?? []))) : 0]);
 }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') reply(405, ['ok' => false, 'error' => 'POST only']);
 if (!is_array($cfg)) reply(500, ['ok' => false, 'error' => 'Mail is not configured']);
@@ -85,21 +85,29 @@ reply(200, ['ok' => true]);
 
 // ---- Google Sheet (Apps Script web app); never blocks the email ----
 
+// 'sheet_url' may be one URL or a list of them (one Google Sheet per account); true when any sheet took the row
 function sheet_save(array $cfg, string $subject, array $pairs, string $replyTo, ?array $attachment): bool {
-  if (empty($cfg['sheet_url'])) return false;
+  $urls = array_filter((array) ($cfg['sheet_url'] ?? []));
+  if (!$urls) return false;
   $payload = ['secret' => (string) ($cfg['sheet_secret'] ?? ''), 'form' => $subject, 'fields' => $pairs, 'email' => $replyTo];
   if ($attachment) $payload['cv'] = ['name' => $attachment['name'], 'type' => $attachment['type'], 'data' => base64_encode($attachment['data'])];
   $json = json_encode($payload);
+  $saved = false;
+  foreach ($urls as $url) $saved = sheet_post((string) $url, $json) || $saved;
+  return $saved;
+}
+
+function sheet_post(string $url, string $json): bool {
   try {
     if (function_exists('curl_init')) {
-      $ch = curl_init($cfg['sheet_url']);
+      $ch = curl_init($url);
       curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $json, CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
         CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 5, CURLOPT_TIMEOUT => 25]);
       $res = curl_exec($ch);
       if ($res === false) error_log('ITA form: sheet curl: ' . curl_error($ch));
       curl_close($ch);
     } else {
-      $res = @file_get_contents($cfg['sheet_url'], false, stream_context_create(['http' => [
+      $res = @file_get_contents($url, false, stream_context_create(['http' => [
         'method' => 'POST', 'header' => "Content-Type: application/json\r\n", 'content' => $json, 'timeout' => 25, 'follow_location' => 1, 'max_redirects' => 5]]));
     }
     $ok = is_string($res) && (json_decode($res, true)['ok'] ?? false) === true;

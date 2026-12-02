@@ -10,6 +10,6 @@ return [
   'from' => 'no-reply@intltestingalliance.com',
   'fromName' => 'ITA Website',
   'to' => ['info@intltestingalliance.com'],       // inbox that receives the enquiries
-  'sheet_url' => '',                              // Apps Script web app URL (ends in /exec); empty = no sheet
+  'sheet_url' => [],                              // Apps Script web app URL(s) ending in /exec, one per Google account; empty = no sheet
   'sheet_secret' => '',                           // must match SECRET in the Apps Script
 ];
