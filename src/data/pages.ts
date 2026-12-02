@@ -1,7 +1,6 @@
 import type { SectionConfig } from '@/components/sections';
 import { news } from './news';
 import { site } from './site';
-import { journey } from './sitting';
 import * as p from './profile';
 import { moreMeta, morePages } from './pages-more';
 
@@ -18,7 +17,6 @@ export const home: SectionConfig[] = [
   { type: 'cards', props: { kicker: 'What ITA offers', title: 'One Partner. One Portal. Every Candidate, Everywhere.', intro: 'What sets ITA apart is not only how we deliver exams, but how easily partners and candidates can access, manage and monitor the entire journey.', items: p.offers, tint: true } },
   { type: 'delivery' },
   { type: 'structure' },
-  { type: 'day', props: { kicker: 'From arrival to final report', title: 'Our Candidate Journey', intro: 'Every step of an ITA sitting, from venue readiness to post-examination reporting.', items: journey, steps: true } },
   // { type: 'hall', props: { title: 'Checks, Briefing and Live Supervision' } },
   // { type: 'gallery', props: { title: 'Glimpses of ITA Examination Sessions.' } },
   // { type: 'operate' },
@@ -86,18 +84,12 @@ export const pages: Record<string, SectionConfig[]> = {
     }),
     { type: 'strip', props: {
       title: 'Where we work',
-      text: 'We work in 9+ cities across Pakistan, from Karachi to Gilgit, and from our office in Dubai.',
+      text: 'We work in 9 cities across Pakistan, from Karachi to Gilgit, and from our office in Dubai.',
       links: [{ label: 'See our venues', href: '/exam-venues/' }],
     } },
-    { type: 'operate' },
     { type: 'milestones', props: { kicker: 'Our progress', title: 'How we got here', limit: 4 } },
     cards({ kicker: 'What we’re here for', title: 'Purpose, vision and mission', items: p.pillars, dark: true, numbered: false }),
-    { type: 'split', props: {
-      kicker: 'Our parent company',
-      title: 'ITS is our parent company',
-      paragraphs: ['ITS is our parent company and holds the group’s registrations and recognitions.'],
-      link: { label: 'Licensing and approvals', href: '/licensing-and-approvals/' },
-    } },
+    { type: 'structure' },
     { type: 'band', props: {
       title: 'Want to see how we’d run your exam?',
       text: 'Tell us about your candidates and where they sit. Our partnerships team replies within one working day.',
@@ -146,7 +138,7 @@ export const pages: Record<string, SectionConfig[]> = {
       title: 'Exam management, from the first call to the final report',
       intro: 'You set the rules. We take care of everything that has to happen so a few hours in an exam room can be trusted.',
       image: 'em_candidate', alt: 'A candidate writing an exam while an invigilator supervises', cover: true, flip: true,
-      buttons: [{ label: 'Plan a sitting', href: '/contact/' }, { label: 'See the candidate journey', href: '/#day' }],
+      buttons: [{ label: 'Plan a sitting', href: '/contact/' }, { label: 'See the candidate journey', href: '/exam-day-guidelines/#day' }],
     } },
     { type: 'model', props: {
       kicker: 'How we work',
@@ -161,7 +153,7 @@ export const pages: Record<string, SectionConfig[]> = {
       highlight: 4,
       arrows: true,
       quote: 'Your protocols stay the reference point at every step.',
-      link: { label: 'See our candidate journey, step by step', href: '/#day' },
+      link: { label: 'See our candidate journey, step by step', href: '/exam-day-guidelines/#day' },
     } },
     prose({
       kicker: 'After the session',
@@ -175,14 +167,14 @@ export const pages: Record<string, SectionConfig[]> = {
       title: 'University of Greenwich UK',
       text: 'We run computer and paper-based exams across several campuses. That includes candidate registration, payment collection and live attendance in the portal.',
       buttons: [{ label: 'See our work with the University of Greenwich', href: '/university-of-greenwich-uk/' }],
-      image: 'em_campus',
+      image: 'em_campus', alt: 'Students on a University of Greenwich campus',
     } },
     { type: 'faq', props: {
       kicker: 'FAQ',
       title: 'Questions we often hear',
       items: [
         ['What is exam management?', 'It’s everything around the exam itself: planning, venues, staff, candidate checks, paper custody and reporting. You focus on the exam and we handle the rest.'],
-        ['Can you run exams in more than one city?', 'Yes. We work in 9+ cities across Pakistan and set up elsewhere when you need us.'],
+        ['Can you run exams in more than one city?', 'Yes. We work in 9 cities across Pakistan and set up elsewhere when you need us.'],
         ['Do you follow our rules or yours?', 'Yours. Your awarding body’s or institution’s protocols are the reference at every step.'],
       ],
     } },
@@ -205,7 +197,7 @@ export const pages: Record<string, SectionConfig[]> = {
     { type: 'contact' },
   ],
   centres: [
-    header('Centres', 'Standardised venues in 9+ Pakistani cities, plus Dubai.', 'Our centres'),
+    header('Centres', 'Standardised venues in 9 Pakistani cities, plus Dubai.', 'Our centres'),
     { type: 'gallery' },
     { type: 'operate' },
   ],
@@ -245,7 +237,7 @@ export const pages: Record<string, SectionConfig[]> = {
   ...Object.fromEntries(
     news.map((n) => [
       `news/${n.slug}`,
-      [header(n.title, undefined, n.date), { type: 'article', props: { image: n.image, alt: n.alt, graphic: n.graphic, body: n.body } }],
+      [header(n.title, undefined, n.date), { type: 'article', props: { image: n.image, alt: n.alt ?? n.title, graphic: n.graphic, body: n.body } }],
     ]),
   ),
 };

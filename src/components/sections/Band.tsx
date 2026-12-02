@@ -9,15 +9,16 @@ type Props = {
   buttons: { label: string; href: string }[];
   kicker?: string;
   image?: ImageKey; // photo behind the text with a navy fade
+  alt?: string;
 };
 
 // The blue "Work with us" band that closes a page
-export default function Band({ title, text, buttons, kicker = 'Work with us', image }: Props) {
+export default function Band({ title, text, buttons, kicker = 'Work with us', image, alt = '' }: Props) {
   return (
     <section className={`relative overflow-hidden py-24 text-white md:py-32 ${image ? 'bg-navy' : 'bg-blue'}`}>
       {image && (
         <>
-          <img loading="lazy" decoding="async" src={img(image)} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <img loading="lazy" decoding="async" src={img(image)} alt={alt} className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/30" />
         </>
       )}

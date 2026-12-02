@@ -30,7 +30,7 @@ export const audiences: Record<AudienceKey, {
 };
 
 export const quickLinks = [
-  { title: 'Find a centre', text: '9+ cities in Pakistan, plus Dubai.', href: '/exam-venues/', icon: 'centre' },
+  { title: 'Find a centre', text: '9 cities in Pakistan, plus Dubai.', href: '/exam-venues/', icon: 'centre' },
   { title: 'Book an exam', text: 'Register, pay securely and download your Statement of Entry (SOE).', href: '/book-an-exam/', icon: 'book' },
   { title: 'Exam day guide', text: 'What to bring and when to arrive.', href: '/exam-day-guidelines/', icon: 'guide' },
 ] as const;

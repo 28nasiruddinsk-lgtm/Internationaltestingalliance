@@ -7,9 +7,9 @@ type Props = { kicker?: string; title?: string; text?: string };
 // Certificate check request. No public results database yet, so the number goes to our team by email.
 // Swap the mail hand-off for a live lookup once the awarding bodies' records are connected
 export default function Verify({
-  kicker = 'Verify a result',
-  title = 'Results anyone can check',
-  text = 'Employers and universities can check a certificate. Enter the number printed under its QR code and we match it against the awarding body’s own record.',
+  kicker = 'Verify a Certificate',
+  title = 'Reliable Certificate Verification',
+  text = 'Employers, universities and other authorised parties can verify certificate authenticity by entering the unique verification number printed beneath the QR code. The details are checked against the awarding body’s official records.',
 }: Props) {
   const { onSubmit, busy, sent, viaApp, error } = useSend('Verify a result', (d) => [['Certificate number', d.get('number')], ['Reply to', d.get('email')]]);
 

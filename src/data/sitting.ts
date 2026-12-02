@@ -37,12 +37,12 @@ export const filmSeconds = 21;
 
 // hall replay log: progress point, clock, text (illustrative)
 export const hallLog: [number, string, string][] = [
-  [0, '08:15', 'Doors opened. Screening and ID checks begin.'],
-  [7, '08:19', 'First candidate verified with photo ID and QR.'],
+  [0, '08:15', 'Doors opened. Candidate screening and ID verification began.'],
+  [7, '08:19', 'First candidate verified using photo ID and QR code.'],
   [30, '08:38', '24 of 48 candidates checked in.'],
-  [58, '08:57', '48 of 48 checked in. Doors closed.'],
-  [62, '09:00', 'Papers unsealed in front of candidates.'],
-  [81, '10:42', 'Incident at desk C4: candidate unwell, escorted, time recorded.'],
-  [95, '12:00', 'Time called. Scripts collected.'],
-  [99, '12:10', 'Scripts sealed. Report sent to awarding body.'],
+  [58, '08:57', 'All 48 candidates checked in. Doors closed.'],
+  [62, '09:00', 'Examination papers unsealed in the presence of candidates.'],
+  [81, '10:42', 'Incident at Desk C4: Candidate became unwell and was escorted. Incident time recorded.'],
+  [95, '12:00', 'Examination concluded. Answer scripts collected.'],
+  [99, '12:10', 'Answer scripts sealed. Examination report submitted to the awarding body.'],
 ];

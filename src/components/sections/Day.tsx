@@ -53,8 +53,8 @@ export default function Day({
           </ol>
           <div>
             <div className="relative h-[240px] overflow-hidden sm:h-[300px] md:h-[420px]">
-              {day.map(([t, , , image], n) => (
-                <img loading="lazy" decoding="async" key={t} src={img(image)} alt="" className="absolute inset-0 h-full w-full object-cover"
+              {day.map(([t, h, , image], n) => (
+                <img loading="lazy" decoding="async" key={t} src={img(image)} alt={h} className="absolute inset-0 h-full w-full object-cover"
                   style={{ opacity: n === active ? 1 : 0, transition: 'opacity .8s ease', filter: 'saturate(.9)' }} />
               ))}
               <div className="absolute left-0 top-0 bg-sky px-4 py-2 text-[15px] font-semibold text-navy tabular-nums">{steps ? `Step ${time} of ${day.length}` : time}</div>

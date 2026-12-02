@@ -2,13 +2,14 @@ import type { SectionConfig } from '@/components/sections';
 import type { ImageKey } from './images';
 import * as p from './profile';
 import { site } from './site';
+import { journey } from './sitting';
 
 // Service, awarding body, candidate and company pages (content brief pages 4 to 17)
 
 const prose = (props: Record<string, unknown>): SectionConfig => ({ type: 'prose', props });
 const faq = (items: string[][]): SectionConfig => ({ type: 'faq', props: { kicker: 'FAQ', title: 'Questions we often hear', items } });
-const band = (title: string, text: string, label: string, href: string, image?: ImageKey): SectionConfig =>
-  ({ type: 'band', props: { title, text, buttons: [{ label, href }], image } });
+const band = (title: string, text: string, label: string, href: string, image?: ImageKey, alt?: string): SectionConfig =>
+  ({ type: 'band', props: { title, text, buttons: [{ label, href }], image, alt } });
 const related = (exclude: string): SectionConfig => ({ type: 'services', props: { kicker: 'Keep exploring', title: 'Related services', exclude } });
 const partners = ['NCC Education', 'City & Guilds', 'University of Greenwich UK', 'GEMS Pathways'];
 const bringAndGuide = { label: 'Exam day guidelines', href: '/exam-day-guidelines/' };
@@ -38,7 +39,7 @@ export const morePages: Record<string, SectionConfig[]> = {
     } },
     { type: 'split', props: {
       kicker: 'Close to your candidates',
-      title: '9+ cities, one standard.',
+      title: '9 cities, one standard.',
       paragraphs: [
         'Candidates sit close to home, in rooms run to the same standard.',
         'When you need us somewhere else, such as Quetta, Peshawar or a hard-to-reach area, we set up in partner premises or an external venue.',
@@ -55,7 +56,7 @@ export const morePages: Record<string, SectionConfig[]> = {
       title: 'Prefer to use your own campus?',
       text: 'We bring our team, our procedures and our records to your premises, as we do for NCC Education sittings.',
       buttons: [{ label: 'Request a venue', href: '/contact/' }],
-      image: 'corridor',
+      image: 'corridor', alt: 'A quiet campus corridor leading to an exam room',
     } },
     related('/exam-venues/'),
     band('Tell us where your candidates are.', 'Share the cities and rough numbers, and we’ll suggest the nearest venues or set up on your premises.', 'Request a venue', '/contact/'),
@@ -64,8 +65,8 @@ export const morePages: Record<string, SectionConfig[]> = {
   'technology-driven-solutions': [
     { type: 'pageHeader', props: {
       kicker: 'Technology and quality assurance',
-      title: 'Technology that protects every sitting',
-      intro: 'Every check our team makes leaves a record. That’s what lets you trust a sitting you weren’t in the room for.',
+      title: 'Technology That Protects Every Examination',
+      intro: 'Every check carried out by our team is documented, creating a clear and traceable record. This ensures transparency, accountability and confidence in every examination we deliver.',
       image: 'qr_scan', alt: 'A QR code being scanned at an ITA registration desk', cover: true,
       buttons: [{ label: 'See how it works', href: '#checks' }, { label: 'Verify a result', href: '#verify' }],
     } },
@@ -81,8 +82,8 @@ export const morePages: Record<string, SectionConfig[]> = {
     } },
     { type: 'hall', props: {
       kicker: 'Audit trail',
-      title: 'A sitting, logged as it happens',
-      intro: 'Every check-in, every incident and every paper count is logged with the time. Watch a 48-candidate paper replayed from the seating plan and session log we keep for every sitting. Illustrative data.',
+      title: 'Every Sitting, Documented as It Happens',
+      intro: 'Every candidate check-in, incident and examination paper count is recorded with a timestamp. Explore an illustrative 48-candidate examination session, reconstructed using its seating plan and session log.',
     } },
     { type: 'prose', props: {
       kicker: 'Your partner portal',
@@ -96,14 +97,14 @@ export const morePages: Record<string, SectionConfig[]> = {
     } },
     { type: 'verify' },
     { type: 'model', props: {
-      kicker: 'Quality assurance',
-      title: 'How we keep quality steady',
-      intro: 'We write our own operating policies and forms, and we review them after every sitting. Step four feeds straight back into step one.',
+      kicker: 'Quality Assurance',
+      title: 'How We Maintain Quality and Consistency',
+      intro: 'We develop our operational policies, procedures and forms in line with awarding body requirements and local needs. Following each examination sitting, we review their effectiveness and use the findings to improve our processes.',
       steps: [
-        ['Set the requirements', 'Awarding body protocols, local needs and safeguarding duties.'],
-        ['Write our procedures', 'Clear roles, conduct standards, reporting routes and control steps.'],
-        ['Equip the teams', 'Practical forms, staff briefings, acknowledgements and evaluation tools.'],
-        ['Review every sitting', 'Session feedback, incident records and operational reviews feed the next update.'],
+        ['Establish the Requirements', 'Identify awarding body requirements, local operational needs and safeguarding responsibilities.'],
+        ['Develop Our Procedures', 'Define clear roles, standards of conduct, reporting procedures and operational controls.'],
+        ['Prepare and Equip Our Teams', 'Provide practical forms, staff briefings, required acknowledgements and evaluation tools.'],
+        ['Review Every Sitting', 'Review session feedback, incident records and operational performance to identify areas for improvement and inform future updates.'],
       ],
       highlight: 3,
       arrows: true,
@@ -247,7 +248,7 @@ export const morePages: Record<string, SectionConfig[]> = {
       links: [{ label: 'Go to the portal', href: portal }, bringAndGuide],
     } },
     faq([['Are Greenwich exams on paper or on computer?', 'We run both. Your university will tell you which applies to your exam.']]),
-    band('Running Greenwich programmes at your campus?', 'Tell us where your students sit and when. We’ll plan the sittings across every campus.', 'Discuss a partnership', '/become-a-partner/', 'campus_arch'),
+    band('Running Greenwich programmes at your campus?', 'Tell us where your students sit and when. We’ll plan the sittings across every campus.', 'Discuss a partnership', '/become-a-partner/', 'campus_arch', 'A stone archway opening onto a University of Greenwich quad'),
   ],
 
   'city-and-guilds': [
@@ -437,11 +438,6 @@ export const morePages: Record<string, SectionConfig[]> = {
       text: 'Read the exam day guidelines so you know what to bring, when to arrive and what happens in the room.',
       links: [bringAndGuide],
     } },
-    faq([
-      ['How do I register for a resit?', 'The same way as a first sitting: through the ITA portal, unless your college or school books it for you.'],
-      ['What do I bring on the day?', 'Your original CNIC or passport and your Statement of Entry.'],
-      ['Does ITA mark my exam?', 'No. We run the sitting. Marking and results come from your awarding body.'],
-    ]),
     { type: 'strip', props: {
       title: 'Need help?',
       text: `Stuck on the portal or not sure which exam to choose? Email us at ${site.email} and a member of our team will help.`,
@@ -467,18 +463,7 @@ export const morePages: Record<string, SectionConfig[]> = {
         ['Leave at home or in storage', ['Phones and smart watches', 'Calculators, unless your exam allows one', 'Notes, books and bags']],
       ],
     } },
-    { type: 'day', props: {
-      kicker: 'Your exam morning',
-      title: 'What happens, and when',
-      intro: 'Knowing the order of the morning is the best cure for nerves.',
-      items: [
-        ['Step 1', 'Arrive by your reporting time', 'It’s printed on your SOE. Latecomers may not be let in once the exam has started.', 'entrance'],
-        ['Step 2', 'Screening and check-in', 'You’ll walk through screening, then show your ID and SOE at the desk.', 'verify'],
-        ['Step 3', 'Storage', 'Leave restricted items in the area the staff show you.', 'signage'],
-        ['Step 4', 'Briefing and seating', 'Follow the signs to your room. Your candidate number decides your seat.', 'briefing'],
-        ['Step 5', 'Papers opened', 'Don’t open your paper until you’re told to. Read the front-page instructions first.', 'board'],
-      ],
-    } },
+    { type: 'day', props: { kicker: 'From arrival to final report', title: 'Our Candidate Journey', intro: 'Every step of an ITA sitting, from venue readiness to post-examination reporting.', items: journey, steps: true } },
     { type: 'lists', props: {
       kicker: 'In the room',
       title: 'A few simple rules',
@@ -520,6 +505,9 @@ export const morePages: Record<string, SectionConfig[]> = {
     } },
     faq([
       ['What if I forget my SOE?', 'You can show it on your phone at the desk before your phone goes into storage. Your original ID is still required.'],
+      ['How do I register for a resit?', 'The same way as a first sitting: through the ITA portal, unless your college or school books it for you.'],
+      ['What do I bring on the day?', 'Your original CNIC or passport and your Statement of Entry.'],
+      ['Does ITA mark my exam?', 'No. We run the sitting. Marking and results come from your awarding body.'],
     ]),
     { type: 'strip', props: {
       title: 'Need help?',
@@ -587,7 +575,7 @@ export const morePages: Record<string, SectionConfig[]> = {
         { title: 'Only what you need', text: 'Choose individual services or hand us the whole sitting, and plan your budget with confidence.' },
         { title: 'Priority partner service', text: 'A dedicated coordinator and quick answers from planning to the final report.' },
         { title: 'Self-service for candidates', text: 'They register, pay securely and download their Statement of Entry themselves.' },
-        { title: 'Reach across Pakistan', text: '9+ cities, plus partner premises or external venues in places like Quetta, Peshawar and hard-to-reach areas.' },
+        { title: 'Reach across Pakistan', text: '9 cities, plus partner premises or external venues in places like Quetta, Peshawar and hard-to-reach areas.' },
         { title: 'Marketing that supports growth', text: 'We promote your exam body or university on our website and social channels.' },
       ],
     } },
@@ -729,18 +717,6 @@ export const morePages: Record<string, SectionConfig[]> = {
         { tag: 'Inter Boards Coordination Commission', title: 'IBCC Certificate of Registration', text: `Held at ITS group level. Reg No. ${site.ibccRef}.`, image: 'ibcc_registered', alt: 'Officially registered with IBCC', href: '/contact/', cta: 'Request a copy' },
         { tag: 'Directorate of Legal Education', title: 'Pakistan Bar Council', text: 'Lists International Testing Services (ITS) among approved agencies for foreign law examinations, in its September 2026 directive.', image: 'n_pbc', alt: 'Pakistan Bar Council building', href: '/contact/', cta: 'Request a copy' },
       ],
-    } },
-    { type: 'model', props: {
-      kicker: 'Why some approvals name ITS',
-      title: 'Parent company and operating company',
-      intro: 'Where a document names ITS as the holder, we say so on this page.',
-      steps: [
-        ['ITS', 'Our parent company. Holds the group’s registrations and recognitions.'],
-        ['ITA', 'The operating company. Runs the exams.'],
-      ],
-      highlight: 0,
-      quote: '',
-      tint: true,
     } },
     { type: 'strip', props: {
       title: 'Controls behind the paperwork',

@@ -5,7 +5,7 @@ const SIDES = [
   { code: 'ITS', role: 'Parent company', name: 'International Testing Services', text: 'Holds registrations, recognitions, and foundational track record. It is the recognized exam delivery partner for international institutions.', bg: 'bg-navy' },
   { code: 'ITA', role: 'Subsidiary', name: 'International Testing Alliance', text: 'IBCC-registered exam delivery across Pakistan. Independent invigilation with no stake in grading or candidate teaching.', bg: 'bg-blue' },
 ];
-const FACTS = ['IBCC-registered', '9+ cities across Pakistan', 'Conflict-free exam administration'];
+const FACTS = ['IBCC-registered', '9 cities across Pakistan', 'Conflict-free exam administration'];
 
 export default function Structure() {
   return (
@@ -38,7 +38,7 @@ export default function Structure() {
 
         <Rise delay={220} className="mt-12 grid items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
           <p className="font-serif text-[20px] leading-snug text-navy md:text-[24px]">
-            ITA delivers examination operations. It leverages ITS group global accreditations to deliver conflict-free exam administration in 9+ cities across Pakistan.
+            ITA delivers examination operations. It leverages ITS group global accreditations to deliver conflict-free exam administration in 9 cities across Pakistan.
           </p>
           <ul className="grid gap-3">
             {FACTS.map((f) => (

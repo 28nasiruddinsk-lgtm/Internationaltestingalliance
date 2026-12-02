@@ -19,7 +19,7 @@ export default function News({ limit = 4 }: { limit?: number }) {
             <Rise key={n.slug} delay={k * 100}>
               <Link href={`/news/${n.slug}/`} className="group flex gap-4 sm:block">
                 <div className={`h-[84px] w-[112px] flex-none overflow-hidden sm:h-[200px] sm:w-auto ${n.graphic ? 'border border-line bg-white' : ''}`}>
-                  <img loading="lazy" decoding="async" src={img(n.image)} alt="" className={`h-full w-full transition-transform duration-700 group-hover:scale-[1.04] ${n.graphic ? 'object-contain' : 'object-cover'}`} />
+                  <img loading="lazy" decoding="async" src={img(n.image)} alt={n.alt ?? n.title} className={`h-full w-full transition-transform duration-700 group-hover:scale-[1.04] ${n.graphic ? 'object-contain' : 'object-cover'}`} />
                 </div>
                 <div><div className="text-[13px] font-semibold text-blue sm:mt-5 sm:text-[13.5px]">{n.date}</div>
                 <h3 className="mt-1 font-serif text-[16px] leading-snug sm:mt-2 sm:text-[18px] text-ink group-hover:text-blue">{n.title}</h3></div>

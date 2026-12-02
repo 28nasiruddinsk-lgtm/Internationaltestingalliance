@@ -104,7 +104,7 @@ export default function Operate({ start = 'PAK', kicker = 'Centres across the gl
               ))}
             </div>
             <div key={`i${sel}`} className="swap relative min-h-[260px] flex-1 overflow-hidden">
-              <img loading="lazy" decoding="async" src={img(c.photo)} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              <img loading="lazy" decoding="async" src={img(c.photo)} alt={`ITA in ${c.name}`} className="absolute inset-0 h-full w-full object-cover" />
             </div>
           </div>
         </div>

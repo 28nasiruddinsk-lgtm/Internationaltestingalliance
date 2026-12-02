@@ -158,7 +158,7 @@ export default function Hall({ kicker = 'Inside a sitting', title = 'Watch a ses
                 <div className="font-serif text-[26px] text-blue tabular-nums">{clock(t)}</div>
               </div>
             </div>
-            <div className="px-5 pt-4 text-[14px] font-semibold text-ink">Session log</div>
+            <div className="px-5 pt-4 text-[14px] font-semibold text-ink">Session Log</div>
             <ol className="flex-1 overflow-hidden px-5 pb-5 pt-2">
               {log.map(([, time, text]) => (
                 <li key={time} className="swap flex gap-3 border-b border-line py-2.5 text-[13.5px]">
