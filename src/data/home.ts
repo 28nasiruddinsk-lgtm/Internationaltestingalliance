@@ -52,7 +52,7 @@ export const services: { title: string; text: string; detail: string; cta: strin
   { title: 'Secure Venues', text: 'We ensure controlled access, CCTV oversight, and secure storage at all locations.', image: 'secure_venue', href: '/exam-venues/',
     detail: 'Controlled entry, CCTV across the exam zones and locked storage for papers in every city we work in.', cta: 'See our venues',
     alt: 'Candidates sitting a written exam at spaced desks in a supervised hall' },
-  { title: 'Technology & Quality Assurance', text: 'Digital ID and QR checks support verification; incident reports and session logs provide an audit trail.', image: 'n_tech', href: '/technology-driven-solutions/',
+  { title: 'Technology & Quality Assurance', text: 'Digital ID and QR verification provide incident reporting and full audit trails.', image: 'n_tech', href: '/technology-driven-solutions/',
     detail: 'Digital ID and QR checks at the door. Incident reports and session logs that leave a clear audit trail.', cta: 'See how it works',
     alt: 'Digital technology and quality assurance' },
   { title: 'Professional Invigilation', text: 'Trained personnel supervise exam sessions impartially.', image: 's_teacher11', href: '/professional-invigilation/',

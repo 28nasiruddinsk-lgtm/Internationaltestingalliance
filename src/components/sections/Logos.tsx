@@ -7,7 +7,7 @@ type Props = { kicker?: string; title?: string; dark?: boolean; detailed?: boole
 
 // profile slide 18 lists the bodies in this order and closes with the shared standards
 const PROFILE_ORDER: BodyKey[] = ['ncc', 'cg', 'greenwich', 'gems'];
-const STANDARDS = ['Standardised venues', 'Examiner checks', 'Full session reporting'];
+const STANDARDS = ['Standardized Venues', 'Trained Invigilators', 'Candidate Checks', 'Full Session Reporting'];
 
 // "Delivering for" strip: one equal tile per awarding body, each linking to its page on this site.
 // `detailed` (home page) adds the profile text under each logo and the shared standards.
@@ -29,7 +29,7 @@ export default function Logos({ kicker, title, dark = true, detailed }: Props) {
                   <Link href={bodies[k].href} className="group flex h-full flex-col rounded-2xl border border-white/15 bg-white/[.06] p-4 transition-colors hover:border-white/35 hover:bg-white/10">
                     <Logo k={k} className="h-[104px]" />
                     <h3 className="mt-5 px-2 text-[16px] font-semibold text-white">{bodies[k].name}</h3>
-                    <p className="mt-2 px-2 text-[15px] leading-relaxed text-white/80">{bodies[k].about}</p>
+                    {bodies[k].about && <p className="mt-2 px-2 text-[15px] leading-relaxed text-white/80">{bodies[k].about}</p>}
                     <span className="mt-auto flex items-center gap-2 px-2 pb-1 pt-5 text-[14px] font-semibold text-sky group-hover:text-white">
                       See exams <Arrow />
                     </span>
@@ -45,7 +45,7 @@ export default function Logos({ kicker, title, dark = true, detailed }: Props) {
         </ul>
         {detailed && (
           <Rise delay={200}>
-            <ul className="mt-10 grid gap-3 sm:grid-cols-3" aria-label="The same standard for every awarding body">
+            <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="The same standard for every awarding body">
               {STANDARDS.map((s) => (
                 <li key={s} className="rounded-xl border border-white/15 bg-white/[.04] px-5 py-4 text-center text-[13px] font-bold uppercase tracking-[.1em] text-white">{s}</li>
               ))}

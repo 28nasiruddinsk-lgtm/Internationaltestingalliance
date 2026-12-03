@@ -10,9 +10,10 @@ type Props = {
   exclude?: string; // href of the current service page, to show only the others
   link?: { label: string; href: string }; // one link under the cards
   intro?: string;
+  short?: boolean; // detailed layout, but the short profile text on each card
 };
 
-export default function Services({ kicker = 'Our services', title = 'Take one service, or hand us the whole sitting.', detailed, exclude, link, intro }: Props) {
+export default function Services({ kicker = 'Our services', title = 'Take one service, or hand us the whole sitting.', detailed, exclude, link, intro, short }: Props) {
   const list = services.filter((s) => s.href !== exclude);
   return (
     <section className="bg-tint py-16 md:py-20">
@@ -35,7 +36,7 @@ export default function Services({ kicker = 'Our services', title = 'Take one se
                 </div>
                 <div className="flex flex-1 flex-col border-t-[3px] border-blue p-6">
                   <h3 className="min-h-[2.5em] font-serif text-[18px] leading-[1.25] text-ink group-hover:text-blue">{s.title}</h3>
-                  <p className="mt-2 text-[16px] leading-relaxed text-body">{detailed ? s.detail : s.text}</p>
+                  <p className="mt-2 text-[16px] leading-relaxed text-body">{detailed && !short ? s.detail : s.text}</p>
                   <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[15px] font-semibold text-blue">{detailed && s.cta} <Arrow /></span>
                 </div>
               </Link>

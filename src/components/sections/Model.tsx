@@ -32,7 +32,7 @@ export default function Model({ kicker = 'Independence', title = 'Three parties,
           <H2>{title}</H2>
           {intro && <p className={`mt-5 text-[16px] leading-[1.75] ${dark ? 'text-white/80' : 'text-body'}`}>{intro}</p>}
         </Rise>
-        <div ref={ref} className={`relative mt-14 grid gap-10 md:gap-6 ${COLS[steps.length] ?? 'md:grid-cols-3'}`}>
+        {steps.length > 0 && <div ref={ref} className={`relative mt-14 grid gap-10 md:gap-6 ${COLS[steps.length] ?? 'md:grid-cols-3'}`}>
           <div className={`absolute top-[27px] hidden h-[2px] md:block ${dark ? 'bg-white/20' : 'bg-line'}`} style={{ left: edge, right: edge }}>
             <div className={`h-full ${dark ? 'bg-sky' : 'bg-blue'}`} style={{ width: seen ? '100%' : '0%', transition: 'width 1.4s cubic-bezier(.2,.7,.2,1) .2s' }} />
           </div>
@@ -56,7 +56,7 @@ export default function Model({ kicker = 'Independence', title = 'Three parties,
               </div>
             );
           })}
-        </div>
+        </div>}
         {quote && (
           <Rise delay={300} className={`mx-auto mt-16 max-w-[820px] border-y py-8 text-center ${dark ? 'border-white/20' : 'border-line'}`}>
             <p className={`font-serif text-[20px] italic leading-snug md:text-[26px] ${dark ? 'text-white' : 'text-navy'}`}>{quote}</p>

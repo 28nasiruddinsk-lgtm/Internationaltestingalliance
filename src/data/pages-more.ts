@@ -334,7 +334,7 @@ export const morePages: Record<string, SectionConfig[]> = {
     { type: 'pageHeader', props: {
       kicker: 'Awarding bodies',
       logo: 'ncc',
-      title: 'NCC Education exams, with a record you can verify',
+      title: 'NCC Education Exams, Delivered Independently in Pakistan',
       intro: 'Your college, your candidates, and our independent record of exactly what happened.',
       image: 'ab_ncc', alt: 'Students on campus steps reviewing their notes',
       buttons: [{ label: 'Contact our team', href: '/contact/' }, bringAndGuide],
@@ -459,8 +459,8 @@ export const morePages: Record<string, SectionConfig[]> = {
       tint: true,
       marks: true,
       columns: [
-        ['Bring', ['Your original CNIC or passport', 'Your Statement of Entry (SOE), printed or on your phone', 'Your own pens, pencils and eraser', 'Water, if you’d like it']],
-        ['Leave at home or in storage', ['Phones and smart watches', 'Calculators, unless your exam allows one', 'Notes, books and bags']],
+        ['Essential Items to Bring', ['Your original, valid CNIC or passport for identity verification.', 'Your Statement of Entry (SOE), either printed or available digitally.', 'Your own examination stationery, including pens, pencils and an eraser.', 'A bottle of water, if required.']],
+        ['Items Not Permitted Inside the Examination Room', ['Mobile phones, smartwatches and other electronic communication devices.', 'Calculators, unless specifically permitted for your examination.', 'Notes, textbooks, study materials and personal bags.']],
       ],
     } },
     { type: 'day', props: { kicker: 'From arrival to final report', title: 'Our Candidate Journey', intro: 'Every step of an ITA sitting, from venue readiness to post-examination reporting.', items: journey, steps: true } },

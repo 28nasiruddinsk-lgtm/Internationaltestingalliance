@@ -18,12 +18,12 @@ export const home: SectionConfig[] = [
   { type: 'delivery' },
   { type: 'structure' },
   // { type: 'hall', props: { title: 'Checks, Briefing and Live Supervision' } },
-  // { type: 'gallery', props: { title: 'Glimpses of ITA Examination Sessions.' } },
   // { type: 'operate' },
   // { type: 'logos', props: { detailed: true } },
   // { type: 'milestones', props: { title: 'Built with Purpose. Recognized through Progress.', intro: 'Key milestones in the development of ITA and its examination delivery capability.' } },
+  { type: 'gallery', props: { title: 'Checks, Briefing and Live Supervision', text: 'Glimpses of ITA Examination Sessions.' } },
   { type: 'news' },
-  { type: 'contact' },
+  { type: 'contact', props: { message: true } },
 ];
 
 const header = (title: string, intro?: string, kicker?: string): SectionConfig => ({ type: 'pageHeader', props: { title, intro, kicker } });
@@ -38,7 +38,7 @@ export const pages: Record<string, SectionConfig[]> = {
       kicker: 'About ITA',
       title: 'About International Testing Alliance',
       headline: 'We run the exam. We have nothing riding on the result.',
-      intro: 'International Testing Alliance plans, runs and reports on examinations for awarding bodies, universities and training providers. We never teach and we never mark.',
+      intro: 'International Testing Alliance plans, runs and reports on examinations for awarding bodies, universities and training providers.',
       image: 'about_campus', alt: 'Students walking out of a University of Greenwich building', cover: true,
     } },
     prose({
@@ -75,6 +75,8 @@ export const pages: Record<string, SectionConfig[]> = {
       title: 'Why we stay out of teaching and marking',
       dark: true,
       intro: 'When the same organisation teaches, registers and supervises its own candidates, it’s hard for anyone to call the result fully impartial. So we keep to the middle of the room. The institution sets the rules. The awarding body sets and marks the paper. We run everything in between and write down exactly what happened.',
+      steps: [],
+      quote: '',
     } },
     cards({
       kicker: 'The people in the room',
@@ -87,7 +89,7 @@ export const pages: Record<string, SectionConfig[]> = {
       text: 'We work in 9 cities across Pakistan, from Karachi to Gilgit, and from our office in Dubai.',
       links: [{ label: 'See our venues', href: '/exam-venues/' }],
     } },
-    { type: 'milestones', props: { kicker: 'Our progress', title: 'How we got here', limit: 4 } },
+    { type: 'milestones', props: { kicker: 'Our progress', title: 'Built with Purpose. Recognized Through Progress.', intro: 'Key milestones in the development of ITA and its examination delivery capability.' } },
     cards({ kicker: 'What we’re here for', title: 'Purpose, vision and mission', items: p.pillars, dark: true, numbered: false }),
     { type: 'structure' },
     { type: 'band', props: {
@@ -103,7 +105,7 @@ export const pages: Record<string, SectionConfig[]> = {
       intro: 'Take one service or hand us the whole sitting. Either way, your rules come first and you get a full record afterwards.',
       image: 'svc_partners', alt: 'Two people reviewing an exam plan together', cover: true,
     } },
-    { type: 'services', props: { kicker: 'What we do', title: 'Our four services', detailed: true, link: { label: 'See how a session runs', href: '/exam-management/' } } },
+    { type: 'services', props: { kicker: 'What we do', title: 'Four Pillars Support Our Exam Delivery', intro: 'Four connected capabilities help protect the integrity of every exam, avoid conflict of interest and give institutions confidence at every stage of delivery.', detailed: true, short: true, link: { label: 'See how a session runs', href: '/exam-management/' } } },
     { type: 'strip', props: {
       title: 'What working with us is like',
       text: 'A dedicated coordinator, your own partner portal and only the services you need.',
@@ -120,7 +122,7 @@ export const pages: Record<string, SectionConfig[]> = {
         { title: 'Training providers', text: 'An independent record of every sitting, including sessions on your own premises.', image: 'em_row', alt: 'A row of learners writing at a long desk' },
       ],
     }),
-    { type: 'logos' },
+    { type: 'logos', props: { detailed: true, kicker: 'Delivering for', title: 'The Same Delivery Standard for Every Awarding Body' } },
     { type: 'strip', props: {
       title: 'Sitting an exam with us?',
       text: 'Book your exam or read what to expect on the day.',

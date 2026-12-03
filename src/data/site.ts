@@ -30,6 +30,11 @@ export const site = {
   ],
   offices: ['Karachi: 101 Marine Point, DC-1, Block 9, Clifton', 'Dubai: Level 21, Al Habtoor Business Tower, Dubai Marina'],
   legal: [['Privacy policy', '/privacy-policy/'], ['Compliance and security', '/compliance-security/']],
+  social: [
+    ['Instagram', 'https://www.instagram.com/internationaltestingalliance/'],
+    ['Facebook', 'https://www.facebook.com/InternationalTestingAlliance'],
+    ['LinkedIn', 'https://www.linkedin.com/company/international-testing-alliance/'],
+  ] as [name: 'Instagram' | 'Facebook' | 'LinkedIn', url: string][],
 };
 
 // Organization schema (JSON-LD), added to every page in app/layout.tsx
@@ -43,6 +48,7 @@ export const organizationSchema = {
   email: site.email,
   telephone: site.phones.Pakistan,
   parentOrganization: { '@type': 'Organization', name: 'International Testing Services (ITS)' },
+  sameAs: site.social.map(([, url]) => url),
   contactPoint: [
     { '@type': 'ContactPoint', contactType: 'customer service', telephone: site.phones.Pakistan, areaServed: 'PK', email: site.email },
     { '@type': 'ContactPoint', contactType: 'customer service', telephone: site.phones.Dubai, areaServed: 'AE', email: site.email },

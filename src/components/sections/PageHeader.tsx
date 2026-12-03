@@ -65,7 +65,7 @@ export default function PageHeader({ title, intro, kicker, headline, image, alt 
 
   return (
     <section className={`${tone} py-14 md:py-20`}>
-      <Wrap className={image ? 'grid items-center gap-12 lg:grid-cols-2' : ''}>
+      <Wrap className={image ? 'grid items-start gap-12 lg:grid-cols-2' : ''}>
         {text}
         {image && (
           <Rise delay={120}>
